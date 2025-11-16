@@ -16,18 +16,20 @@ export default function BeautifulCard({
     className = '',
     sx = {}
 }: BeautifulCardProps) {
-    // Inject styles into the document head only on client side
+    // Inject styles into the document head only once (singleton pattern)
     useEffect(() => {
+        const STYLE_ID = 'beautiful-card-styles';
+        // Check if styles already exist
+        if (document.getElementById(STYLE_ID)) {
+            return; // Styles already injected, skip
+        }
+        
         const styleElement = document.createElement('style');
+        styleElement.id = STYLE_ID;
         styleElement.textContent = styles;
         document.head.appendChild(styleElement);
         
-        // Cleanup function to remove styles when component unmounts
-        return () => {
-            if (document.head.contains(styleElement)) {
-                document.head.removeChild(styleElement);
-            }
-        };
+        // No cleanup - keep styles for the lifetime of the app
     }, []);
 
     return (
@@ -37,9 +39,9 @@ export default function BeautifulCard({
                 borderRadius: '20px',
                 padding: { xs: '24px 16px', sm: '32px 20px', md: '40px 24px' },
                 background: 'rgba(255, 255, 255, 0.15)',
-                backdropFilter: isBlurred ? 'blur(33px)' : 'blur(20px)',
-                WebkitBackdropFilter: isBlurred ? 'blur(33px)' : 'blur(20px)',
-                border: '1px solid rgba(255, 255, 255, 0.3)',
+                backdropFilter: isBlurred ? 'blur(16px) saturate(150%)' : 'blur(12px) saturate(150%)',
+                WebkitBackdropFilter: isBlurred ? 'blur(16px) saturate(150%)' : 'blur(12px) saturate(150%)',
+                border: '1.5px solid rgba(255, 255, 255, 0.3)',
                 boxShadow: isBlurred
                     ? `
                         0 8px 32px rgba(0, 0, 0, 0.1),
@@ -122,38 +124,54 @@ const styles = `
 
         /* Ensure form inputs have proper contrast for glassmorphism */
         .beautiful-card .MuiInputBase-root {
-            background: rgba(255, 255, 255, 0.1) !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-            backdrop-filter: blur(10px) !important;
-            -webkit-backdrop-filter: blur(10px) !important;
+            background: rgba(255, 255, 255, 0.2) !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+            backdrop-filter: blur(12px) saturate(150%) !important;
+            -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+            transition: border-color 0.2s ease, background-color 0.2s ease !important;
         }
 
         .beautiful-card .MuiInputBase-root:hover {
-            background: rgba(255, 255, 255, 0.15) !important;
-            border-color: rgba(255, 255, 255, 0.3) !important;
+            background: rgba(255, 255, 255, 0.25) !important;
+            border-color: rgba(255, 255, 255, 0.5) !important;
         }
 
         .beautiful-card .MuiInputBase-root.Mui-focused {
-            background: rgba(255, 255, 255, 0.2) !important;
-            border-color: rgba(255, 255, 255, 0.4) !important;
-            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1) !important;
+            background: rgba(255, 255, 255, 0.25) !important;
+            border-color: rgba(139, 92, 246, 0.8) !important;
+            border-width: 2px !important;
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.15) !important;
+        }
+        
+        .beautiful-card .MuiInputBase-root.Mui-focused fieldset {
+            border: none !important;
         }
 
-        /* Glassmorphism text styling */
+        .beautiful-card .MuiInputBase-input {
+            color: rgba(255, 255, 255, 0.98) !important;
+        }
+
+        .beautiful-card .MuiInputBase-input::placeholder {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500 !important;
+        }
+
+        /* Glassmorphism text styling - high contrast without shadows */
         .beautiful-card h1,
         .beautiful-card h2,
         .beautiful-card h3,
         .beautiful-card h4,
         .beautiful-card h5,
         .beautiful-card h6 {
-            color: rgba(255, 255, 255, 0.9) !important;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            color: rgba(255, 255, 255, 0.98) !important;
+            font-weight: 700 !important;
         }
 
         .beautiful-card p,
         .beautiful-card span,
         .beautiful-card div {
-            color: rgba(255, 255, 255, 0.8) !important;
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 500 !important;
         }
 
         /* Custom scrollbar for the card */

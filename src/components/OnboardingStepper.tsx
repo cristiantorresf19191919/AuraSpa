@@ -36,39 +36,17 @@ export default function OnboardingStepper({ activeStep }: OnboardingStepperProps
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
         >
-            <Box sx={{ mb: 6, maxWidth: '900px', mx: 'auto' }}>
-                {/* Progress Header */}
-                <Box sx={{ textAlign: 'center', mb: 4 }}>
-                    <Typography
-                        variant="h6"
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.9)',
-                            fontWeight: 600,
-                            mb: 1,
-                            textShadow: '0 1px 2px rgba(0, 0, 0, 0.5)'
-                        }}
-                    >
-                        Step {activeStep} of 3
-                    </Typography>
-                    <Typography
-                        variant="body2"
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.7)',
-                            fontSize: '0.9rem'
-                        }}
-                    >
-                        Complete each step to set up your professional profile
-                    </Typography>
-                </Box>
-
+            <Box sx={{ mb: { xs: 2, sm: 3, md: 3 }, maxWidth: '900px', mx: 'auto' }}>
                 {/* Enhanced Stepper */}
                 <Box sx={{
                     position: 'relative',
-                    p: 3,
-                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    p: { xs: 2, sm: 2.5, md: 3 },
+                    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+                    border: '1.5px solid rgba(255, 255, 255, 0.3)',
                     borderRadius: '20px',
-                    backdropFilter: 'blur(10px)'
+                    backdropFilter: 'blur(16px) saturate(150%)',
+                    WebkitBackdropFilter: 'blur(16px) saturate(150%)',
+                    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3)'
                 }}>
                     <Stepper
                         activeStep={activeStep - 1}
@@ -142,10 +120,9 @@ export default function OnboardingStepper({ activeStep }: OnboardingStepperProps
                                         sx={{
                                             '& .MuiStepLabel-labelContainer': {
                                                 '& .MuiStepLabel-label': {
-                                                    color: isActive || isCompleted ? '#FFFFFF' : 'rgba(255, 255, 255, 0.7)',
+                                                    color: isActive || isCompleted ? 'rgba(255, 255, 255, 0.98)' : 'rgba(255, 255, 255, 0.85)',
                                                     fontWeight: isActive ? 700 : isCompleted ? 600 : 500,
                                                     fontSize: { xs: '0.9rem', sm: '1rem' },
-                                                    textShadow: isActive || isCompleted ? '0 2px 4px rgba(0, 0, 0, 0.8)' : '0 1px 2px rgba(0, 0, 0, 0.5)',
                                                     transition: 'all 0.3s ease'
                                                 }
                                             }
@@ -167,10 +144,9 @@ export default function OnboardingStepper({ activeStep }: OnboardingStepperProps
                                             <Typography
                                                 variant="caption"
                                                 sx={{
-                                                    color: isActive || isCompleted ? 'rgba(255, 255, 255, 0.8)' : 'rgba(255, 255, 255, 0.5)',
+                                                    color: isActive || isCompleted ? 'rgba(255, 255, 255, 0.98)' : 'rgba(255, 255, 255, 0.9)',
                                                     fontSize: '0.75rem',
-                                                    fontWeight: 400,
-                                                    textShadow: '0 1px 2px rgba(0, 0, 0, 0.5)'
+                                                    fontWeight: 500
                                                 }}
                                             >
                                                 {step.description}
@@ -205,11 +181,12 @@ export default function OnboardingStepper({ activeStep }: OnboardingStepperProps
                         <Typography
                             variant="caption"
                             sx={{
-                                color: 'rgba(255, 255, 255, 0.7)',
-                                fontSize: '0.75rem',
+                                color: 'rgba(255, 255, 255, 0.98)',
+                                fontSize: '0.85rem',
                                 mt: 1,
                                 display: 'block',
-                                textAlign: 'center'
+                                textAlign: 'center',
+                                fontWeight: 700
                             }}
                         >
                             {Math.round((activeStep / 3) * 100)}% Complete

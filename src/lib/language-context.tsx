@@ -108,7 +108,7 @@ const translations = {
 
         // Onboarding
         'welcome.to.aura': '✨ Welcome to AURA ✨',
-        'join.thousands.professionals': '🚀 Join thousands of wellness professionals and start your journey to success!',
+        'join.thousands.professionals': 'Join thousands of wellness professionals and start your journey to success!',
         'complete.profile.steps': 'Complete your profile in just a few steps',
         'your.foundation': 'Your Foundation',
         'your.professional.showcase': 'Your Professional Showcase',

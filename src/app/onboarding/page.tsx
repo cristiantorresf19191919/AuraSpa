@@ -426,86 +426,35 @@ export default function OnboardingPage() {
                     >
                         <Box sx={{
                             textAlign: 'center',
-                            mb: 6,
+                            mb: { xs: 2, sm: 3, md: 3 },
                             maxWidth: '900px',
                             mx: 'auto',
                             px: 2
                         }}>
-                            {/* Rocket Icon */}
-                            <Box sx={{ mb: 3 }}>
-                                <motion.div
-                                    initial={{ scale: 0, rotate: -180 }}
-                                    animate={{ scale: 1, rotate: 0 }}
-                                    transition={{
-                                        duration: 0.8,
-                                        delay: 0.9,
-                                        type: 'spring',
-                                        stiffness: 200
-                                    }}
-                                >
-                                    <Box sx={{
-                                        width: 80,
-                                        height: 80,
-                                        borderRadius: '50%',
-                                        background: 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        mx: 'auto',
-                                        boxShadow: '0 8px 32px rgba(139, 92, 246, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1)',
-                                        backdropFilter: 'blur(10px)'
-                                    }}>
-                                        <Typography sx={{ fontSize: '2.5rem' }}>🚀</Typography>
-                                    </Box>
-                                </motion.div>
-                            </Box>
-
-                            {/* Main Title */}
-                            <Typography
-                                variant="h2"
-                                sx={{
-                                    background: 'linear-gradient(135deg, #FFFFFF 0%, #F3F4F6 100%)',
-                                    backgroundClip: 'text',
-                                    WebkitBackgroundClip: 'text',
-                                    WebkitTextFillColor: 'transparent',
-                                    fontWeight: 800,
-                                    fontSize: { xs: '2rem', sm: '2.5rem', md: '3rem', lg: '3.5rem' },
-                                    textShadow: '0 4px 8px rgba(0, 0, 0, 0.3)',
-                                    letterSpacing: '-0.02em',
-                                    mb: 3,
-                                    lineHeight: 1.2
-                                }}
-                            >
-                                {t('join.thousands.professionals')}
-                            </Typography>
-
                             {/* Subtitle with Enhanced Typography */}
                             <Typography
                                 variant="h5"
                                 sx={{
-                                    color: 'rgba(255, 255, 255, 0.9)',
-                                    fontWeight: 500,
-                                    fontSize: { xs: '1.1rem', sm: '1.3rem', md: '1.4rem' },
-                                    textShadow: '0 2px 4px rgba(0, 0, 0, 0.5)',
+                                    color: 'rgba(255, 255, 255, 0.98)',
+                                    fontWeight: 700,
+                                    fontSize: { xs: '1rem', sm: '1.1rem', md: '1.2rem' },
                                     letterSpacing: '0.01em',
-                                    lineHeight: 1.4,
-                                    mb: 2
+                                    lineHeight: 1.3,
+                                    mb: 1
                                 }}
                             >
                                 {t('complete.profile.steps')}
                                 <motion.span
                                     style={{
-                                        background: 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)',
-                                        backgroundClip: 'text',
-                                        WebkitBackgroundClip: 'text',
-                                        WebkitTextFillColor: 'transparent',
-                                        fontWeight: 700,
+                                        position: 'relative',
                                         display: 'inline-block',
-                                        marginLeft: '8px'
+                                        marginLeft: '6px',
+                                        fontWeight: 700,
+                                        color: 'rgba(255, 255, 255, 0.98)',
                                     }}
                                     animate={{
                                         scale: [1, 1.05, 1],
-                                        opacity: [1, 0.8, 1]
+                                        opacity: [1, 0.95, 1]
                                     }}
                                     transition={{
                                         duration: 2,
@@ -517,17 +466,17 @@ export default function OnboardingPage() {
                                 </motion.span>
                             </Typography>
 
-                            {/* Additional Context */}
+                            {/* Additional Context - Hidden or Smaller */}
                             <Typography
-                                variant="body1"
+                                variant="body2"
                                 sx={{
-                                    color: 'rgba(255, 255, 255, 0.75)',
-                                    fontWeight: 400,
-                                    fontSize: { xs: '0.9rem', sm: '1rem' },
-                                    textShadow: '0 1px 2px rgba(0, 0, 0, 0.5)',
+                                    color: 'rgba(255, 255, 255, 0.95)',
+                                    fontWeight: 500,
+                                    fontSize: { xs: '0.75rem', sm: '0.85rem' },
                                     maxWidth: '600px',
                                     mx: 'auto',
-                                    lineHeight: 1.5
+                                    lineHeight: 1.4,
+                                    display: { xs: 'none', sm: 'block' }
                                 }}
                             >
                                 Join our community of wellness professionals and start building your successful practice today
@@ -545,8 +494,9 @@ export default function OnboardingPage() {
                         transition={{ duration: 0.6, delay: 0.3 }}
                     >
                         <Box sx={{
-                            p: { xs: 4, sm: 5, md: 6 },
-                            position: 'relative'
+                            p: { xs: 2, sm: 3, md: 3 },
+                            position: 'relative',
+                            pb: { xs: 8, sm: 10, md: 10 }
                         }}>
                             <AnimatePresence mode="wait">
                                 {activeStep === 1 && (

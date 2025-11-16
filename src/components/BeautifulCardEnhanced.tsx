@@ -23,18 +23,20 @@ export default function BeautifulCard({
     animate = true,
     hover = true
 }: BeautifulCardProps) {
-    // Inject styles into the document head only on client side
+    // Inject styles into the document head only once (singleton pattern)
     useEffect(() => {
+        const STYLE_ID = 'beautiful-card-enhanced-styles';
+        // Check if styles already exist
+        if (document.getElementById(STYLE_ID)) {
+            return; // Styles already injected, skip
+        }
+        
         const styleElement = document.createElement('style');
+        styleElement.id = STYLE_ID;
         styleElement.textContent = styles;
         document.head.appendChild(styleElement);
         
-        // Cleanup function to remove styles when component unmounts
-        return () => {
-            if (document.head.contains(styleElement)) {
-                document.head.removeChild(styleElement);
-            }
-        };
+        // No cleanup - keep styles for the lifetime of the app
     }, []);
 
     // Size configurations
@@ -76,20 +78,21 @@ export default function BeautifulCard({
             `,
         },
         glass: {
-            background: 'rgba(255, 255, 255, 0.1)',
-            backdropFilter: 'blur(20px)',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
+            background: 'rgba(255, 255, 255, 0.15)',
+            backdropFilter: 'blur(16px) saturate(150%)',
+            WebkitBackdropFilter: 'blur(16px) saturate(150%)',
+            border: '1.5px solid rgba(255, 255, 255, 0.3)',
             boxShadow: `
-                0 8px 32px rgba(0, 0, 0, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.3),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-                inset 0 0 24px 12px rgba(255, 255, 255, 0.05)
-            `,
-            hoverShadow: `
-                0 12px 48px rgba(0, 0, 0, 0.15),
+                0 8px 32px rgba(0, 0, 0, 0.2),
                 inset 0 1px 0 rgba(255, 255, 255, 0.4),
                 inset 0 -1px 0 rgba(255, 255, 255, 0.15),
-                inset 0 0 32px 16px rgba(255, 255, 255, 0.08)
+                inset 0 0 24px 12px rgba(255, 255, 255, 0.08)
+            `,
+            hoverShadow: `
+                0 12px 48px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+                inset 0 0 32px 16px rgba(255, 255, 255, 0.1)
             `,
         },
         minimal: {
@@ -204,38 +207,52 @@ const styles = `
         }
 
         .MuiInputBase-root {
-            background: rgba(255, 255, 255, 0.1) !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-            backdrop-filter: blur(10px) !important;
-            -webkit-backdrop-filter: blur(10px) !important;
+            background: rgba(255, 255, 255, 0.2) !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+            backdrop-filter: blur(12px) saturate(150%) !important;
+            -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
             border-radius: 12px !important;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            transition: border-color 0.2s ease, background-color 0.2s ease !important;
         }
 
         .MuiInputBase-root:hover {
-            background: rgba(255, 255, 255, 0.15) !important;
-            border-color: rgba(255, 255, 255, 0.3) !important;
-            transform: translateY(-1px) !important;
+            background: rgba(255, 255, 255, 0.25) !important;
+            border-color: rgba(255, 255, 255, 0.5) !important;
         }
 
         .MuiInputBase-root.Mui-focused {
-            background: rgba(255, 255, 255, 0.2) !important;
-            border-color: rgba(139, 92, 246, 0.6) !important;
-            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1) !important;
-            transform: translateY(-2px) !important;
+            background: rgba(255, 255, 255, 0.25) !important;
+            border-color: rgba(139, 92, 246, 0.8) !important;
+            border-width: 2px !important;
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.15) !important;
+        }
+        
+        .MuiInputBase-root.Mui-focused fieldset {
+            border: none !important;
         }
 
-        /* Enhanced typography styling */
+        .MuiInputBase-input {
+            color: rgba(255, 255, 255, 0.98) !important;
+            font-weight: 500 !important;
+        }
+
+        .MuiInputBase-input::placeholder {
+            color: rgba(255, 255, 255, 0.85) !important;
+            opacity: 1 !important;
+            font-weight: 500 !important;
+        }
+
+        /* Enhanced typography styling - high contrast without shadows */
         h1, h2, h3, h4, h5, h6 {
-            color: rgba(255, 255, 255, 0.95) !important;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            font-weight: 600 !important;
+            color: rgba(255, 255, 255, 0.98) !important;
+            font-weight: 700 !important;
             letter-spacing: -0.025em !important;
         }
 
         p, span, div {
-            color: rgba(255, 255, 255, 0.85) !important;
+            color: rgba(255, 255, 255, 0.95) !important;
             line-height: 1.6 !important;
+            font-weight: 500 !important;
         }
 
         /* Enhanced button styling */
@@ -286,10 +303,9 @@ const styles = `
             background: rgba(255, 255, 255, 0.5);
         }
 
-        /* Enhanced focus states for accessibility */
-        *:focus-visible {
-            outline: 2px solid rgba(139, 92, 246, 0.6) !important;
-            outline-offset: 2px !important;
+        /* Enhanced focus states for accessibility - simplified */
+        .MuiInputBase-root:focus-within {
+            outline: none !important;
         }
 
         /* Improved selection styling */

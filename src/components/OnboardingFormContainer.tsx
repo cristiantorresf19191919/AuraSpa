@@ -15,12 +15,13 @@ export default function OnboardingFormContainer({ children }: OnboardingFormCont
             sx={{
                 position: 'relative',
                 zIndex: 20,
-                py: { xs: 2, sm: 4, md: 6 },
+                py: { xs: 1, sm: 2, md: 2 },
                 minHeight: '100vh',
                 display: 'flex',
-                alignItems: 'center',
+                alignItems: 'flex-start',
                 justifyContent: 'center',
-                width: '100%'
+                width: '100%',
+                overflowY: 'auto'
             }}
         >
             <Box sx={{ width: '100%', maxWidth: '1000px' }}>
